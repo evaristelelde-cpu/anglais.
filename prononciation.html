@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prononciation - E-5 Anglais</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<nav>
+    <a href="index.html">🏠 Accueil</a>
+    <a href="alphabet.html">🔤 Alphabet</a>
+    <a href="vocabulaire.html">📚 Vocabulaire</a>
+    <a href="phrases.html">💬 Phrases</a>
+    <a href="prononciation.html">🎧 Prononciation</a>
+    <a href="quiz.html">📝 Quiz</a>
+</nav>
+
+<header>
+    <h1>🎧 Prononciation</h1>
+    <p>Écoute et répète les mots anglais</p>
+</header>
+
+<main>
+
+    <section class="welcome">
+        <h2>Apprends à prononcer 🇬🇧</h2>
+        <p>
+            Clique sur 🔊 pour écouter la prononciation,
+            puis répète le mot à voix haute.
+        </p>
+    </section>
+
+    <section class="categories">
+
+        <div class="card">
+            <h3>Hello</h3>
+            <p>Bonjour</p>
+            <button onclick="ecouter('Hello')">🔊 Écouter</button>
+        </div>
+
+        <div class="card">
+            <h3>Thank you</h3>
+            <p>Merci</p>
+            <button onclick="ecouter('Thank you')">🔊 Écouter</button>
+        </div>
+
+        <div class="card">
+            <h3>Good morning</h3>
+            <p>Bonjour (matin)</p>
+            <button onclick="ecouter('Good morning')">🔊 Écouter</button>
+        </div>
+
+        <div class="card">
+            <h3>How are you?</h3>
+            <p>Comment vas-tu ?</p>
+            <button onclick="ecouter('How are you?')">🔊 Écouter</button>
+        </div>
+
+        <div class="card">
+            <h3>My name is...</h3>
+            <p>Je m'appelle...</p>
+            <button onclick="ecouter('My name is Evariste')">🔊 Écouter</button>
+        </div>
+
+        <div class="card">
+            <h3>I am a student</h3>
+            <p>Je suis étudiant</p>
+            <button onclick="ecouter('I am a student')">🔊 Écouter</button>
+        </div>
+
+        <div class="card">
+            <h3>Welcome</h3>
+            <p>Bienvenue</p>
+            <button onclick="ecouter('Welcome')">🔊 Écouter</button>
+        </div>
+
+        <div class="card">
+            <h3>Goodbye</h3>
+            <p>Au revoir</p>
+            <button onclick="ecouter('Goodbye')">🔊 Écouter</button>
+        </div>
+
+    </section>
+
+    <div style="text-align: center; margin-top: 30px;">
+        <button onclick="history.back()">⬅️ Retour</button>
+    </div>
+
+</main>
+
+<footer>
+    <p>© 2026 E-5 Anglais</p>
+</footer>
+
+<script>
+function ecouter(texte) {
+    const voix = new SpeechSynthesisUtterance(texte);
+
+    voix.lang = "en-US";
+    voix.rate = 0.8;
+    voix.pitch = 1;
+
+    speechSynthesis.cancel();
+    speechSynthesis.speak(voix);
+}
+</script>
+
+</body>
+</html>

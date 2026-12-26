@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-5 Anglais</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <nav>
+    <a href="index.html">🏠 Accueil</a>
+    <a href="alphabet.html">🔤 Alphabet</a>
+    <a href="vocabulaire.html">📚 Vocabulaire</a>
+    <a href="phrases.html">💬 Phrases</a>
+    <a href="prononciation.html">🎧 Prononciation</a>
+    <a href="grammaire.html">📖 Grammaire</a>
+    <a href="quiz.html">📝 Quiz</a>
+</nav>
+<div style="text-align:center; margin:15px;">
+    <button onclick="changerMode()">🌙 Mode sombre</button>
+</div>
+
+    <header>
+        <h1>🇬🇧 E-5 Anglais</h1>
+        <p>Apprends l'anglais facilement</p>
+    </header>
+    <section class="welcome">
+    <h2>👤 Mon profil</h2>
+
+    <p>Nom de l'apprenant :</p>
+
+    <input
+        type="text"
+        id="nomUtilisateur"
+        placeholder="Entre ton nom"
+    >
+
+    <button onclick="enregistrerProfil()">
+        💾 Enregistrer
+    </button>
+
+    <p id="messageProfil"></p>
+</section>
+
+    <main>
+        <section class="welcome">
+            <h2>Bienvenue sur E-5 Anglais 👋</h2>
+            <p>
+                Apprends l'anglais progressivement avec des cours,
+                du vocabulaire, des phrases et des quiz.
+            </p>
+
+            <button onclick="commencer()">Commencer</button>
+        </section>
+        <section class="welcome">
+    <h2>📚 Notre programme</h2>
+    <section class="welcome">
+    <h2>🏆 Mes badges</h2>
+    <p>Gagne des badges en progressant dans ton apprentissage.</p>
+
+    <div class="categories">
+
+        <div class="card" id="badgePremier">
+            <h3>🌱 Premier pas</h3>
+            <p>Fais ton premier quiz.</p>
+        </div>
+
+        <div class="card" id="badgeBon">
+            <h3>⭐ Bon élève</h3>
+            <p>Obtiens au moins 4/5 à un quiz.</p>
+        </div>
+
+        <div class="card" id="badgeExpert">
+            <h3>🏆 Expert</h3>
+            <p>Obtiens 5/5 à un quiz.</p>
+        </div>
+
+        <div class="card" id="badgeMaitre">
+            <h3>🔥 Maître de l'anglais</h3>
+            <p>Obtiens 5/5 dans les trois niveaux.</p>
+        </div>
+
+    </div>
+<section class="welcome">
+    <h2>🔥 Ma série</h2>
+
+    <p>Tu apprends l'anglais depuis :</p>
+
+    <h2>
+        <span id="serieJours">0</span> jour(s) 🔥
+    </h2>
+
+    <p id="messageSerie">
+        Reviens chaque jour pour continuer ta progression !
+    </p>
+</section>
+<section class="welcome">
+    <h2>📈 Mes statistiques</h2>
+
+    <div class="categories">
+
+        <div class="card">
+            <h3>🏆 Meilleur score</h3>
+            <p><strong id="meilleurScore">0</strong> / 5</p>
+        </div>
+
+        <div class="card">
+            <h3>📝 Quiz terminés</h3>
+            <p><strong id="quizTermines">0</strong> quiz</p>
+        </div>
+
+        <div class="card">
+            <h3>🎯 Niveaux réussis</h3>
+            <p><strong id="niveauxReussis">0</strong> / 3</p>
+        </div>
+        <div class="card">
+    <h3>📚 Leçons terminées</h3>
+   <p><strong id="leconsTerminees">0</strong> / 18</p>
+</div>
+
+    </div>
+</section>
+    <section class="welcome">
+    <h2>🎯 Mon objectif</h2>
+
+    <p>
+        Apprendre <strong>5 nouveaux mots anglais</strong> chaque jour.
+    </p>
+
+    <p>
+        💪 Continue à apprendre et progresse chaque jour !
+    </p>
+<section class="welcome">
+    <h2>📊 Ma progression</h2>
+
+    <p>Voici ta progression dans chaque niveau.</p>
+
+    <h3>🌱 Débutant</h3>
+
+    <div class="progress-container">
+        <div class="progress-bar" id="progressDebutant"></div>
+    </div>
+
+    <p><strong id="textDebutant">0% terminé</strong></p>
+
+
+    <h3>📖 Intermédiaire</h3>
+
+    <div class="progress-container">
+        <div class="progress-bar" id="progressIntermediaire"></div>
+    </div>
+
+    <p><strong id="textIntermediaire">0% terminé</strong></p>
+
+
+    <h3>🚀 Avancé</h3>
+
+    <div class="progress-container">
+        <div class="progress-bar" id="progressAvance"></div>
+    </div>
+
+    <p><strong id="textAvance">0% terminé</strong></p>
+
+
+    <hr>
+
+    <h3>🏆 Progression globale</h3>
+
+    <div class="progress-container">
+        <div class="progress-bar" id="progressBar"></div>
+    </div>
+
+    <p><strong id="progressText">0% terminé</strong></p>
+</section>
+
+    <p>Choisis ton niveau et progresse à ton rythme.</p>
+
+    <div class="categories">
+        <div class="card">
+            <div class="card" onclick="window.location.href='debutant.html'">
+    <h3>🌱 Débutant</h3>
+    <p>Apprends les bases de l'anglais.</p>
+</div>
+        </div>
+
+        <div class="card">
+            <div class="card" onclick="window.location.href='intermediaire.html'">
+    <h3>📖 Intermédiaire</h3>
+    <p>Améliore ton vocabulaire et ta grammaire.</p>
+</div>
+        </div>
+
+        <div class="card">
+            <div class="card" onclick="window.location.href='avance.html'">
+    <h3>🚀 Avancé</h3>
+    <p>Développe ton anglais et communique avec plus d'aisance.</p>
+</div>
+        </div>
+    </div>
+</section>
+
+        <section class="categories">
+            <div class="card" onclick="window.location.href='alphabet.html'">
+    <h3>🔤 Alphabet</h3>
+    <p>Découvre les lettres anglaises.</p>
+</div>
+
+            <div class="card" onclick="window.location.href='vocabulaire.html'">
+    <h3>📚 Vocabulaire</h3>
+    <p>Apprends de nouveaux mots.</p>
+</div>
+
+           <div class="card" onclick="window.location.href='phrases.html'">
+    <h3>💬 Phrases</h3>
+    <p>Apprends les phrases courantes.</p>
+</div> 
+
+            <div class="card" onclick="window.location.href='quiz.html'">
+    <h3>📝 Quiz</h3>
+    <p>Teste tes connaissances.</p>
+</div>
+        </section>
+    </main>
+
+    <footer>
+        <p>© 2026 E-5 Anglais</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+<script>
+
+function enregistrerProfil() {
+
+    const nom = document.getElementById("nomUtilisateur").value.trim();
+
+    if (nom === "") {
+        document.getElementById("messageProfil").textContent =
+            "⚠️ Entre ton nom avant d'enregistrer.";
+        return;
+    }
+
+    localStorage.setItem("nomUtilisateur", nom);
+
+    document.getElementById("messageProfil").textContent =
+        "✅ Profil enregistré ! Bienvenue, " + nom + " 🎉";
+}
+
+
+// Afficher le nom enregistré
+const nomEnregistre = localStorage.getItem("nomUtilisateur");
+
+if (nomEnregistre) {
+    document.getElementById("nomUtilisateur").value = nomEnregistre;
+
+    document.getElementById("messageProfil").textContent =
+        "👋 Bienvenue " + nomEnregistre + " !";
+}
+
+
+// Récupérer les meilleurs scores
+const scoreDebutant =
+    Number(localStorage.getItem("meilleurScoreDebutant") || 0);
+
+const scoreIntermediaire =
+    Number(localStorage.getItem("meilleurScoreIntermediaire") || 0);
+
+const scoreAvance =
+    Number(localStorage.getItem("meilleurScoreAvance") || 0);
+
+
+// Calculer chaque progression
+const progressionDebutant =
+    Math.round((scoreDebutant / 5) * 100);
+
+const progressionIntermediaire =
+    Math.round((scoreIntermediaire / 5) * 100);
+
+const progressionAvance =
+    Math.round((scoreAvance / 5) * 100);
+
+
+// Afficher les progressions
+document.getElementById("progressDebutant").style.width =
+    progressionDebutant + "%";
+
+document.getElementById("textDebutant").textContent =
+    progressionDebutant + "% terminé";
+
+
+document.getElementById("progressIntermediaire").style.width =
+    progressionIntermediaire + "%";
+
+document.getElementById("textIntermediaire").textContent =
+    progressionIntermediaire + "% terminé";
+
+
+document.getElementById("progressAvance").style.width =
+    progressionAvance + "%";
+
+document.getElementById("textAvance").textContent =
+    progressionAvance + "% terminé";
+
+
+// Progression globale
+const progressionGlobale =
+    Math.round(
+        ((scoreDebutant + scoreIntermediaire + scoreAvance) / 15) * 100
+    );
+
+document.getElementById("progressBar").style.width =
+    progressionGlobale + "%";
+
+document.getElementById("progressText").textContent =
+    progressionGlobale + "% terminé";
+
+</script>
+// 🏆 Système de badges
+
+const scoreD = Number(
+    localStorage.getItem("meilleurScoreDebutant") || 0
+);
+
+const scoreI = Number(
+    localStorage.getItem("meilleurScoreIntermediaire") || 0
+);
+
+const scoreA = Number(
+    localStorage.getItem("meilleurScoreAvance") || 0
+);
+
+
+// 🌱 Premier pas
+if (scoreD > 0 || scoreI > 0 || scoreA > 0) {
+    document.getElementById("badgePremier").style.border =
+        "3px solid #22c55e";
+
+    document.getElementById("badgePremier").innerHTML +=
+        "<p>✅ Badge obtenu !</p>";
+}
+
+
+// ⭐ Bon élève
+if (scoreD >= 4 || scoreI >= 4 || scoreA >= 4) {
+    document.getElementById("badgeBon").style.border =
+        "3px solid #f59e0b";
+
+    document.getElementById("badgeBon").innerHTML +=
+        "<p>✅ Badge obtenu !</p>";
+}
+
+
+// 🏆 Expert
+if (scoreD === 5 || scoreI === 5 || scoreA === 5) {
+    document.getElementById("badgeExpert").style.border =
+        "3px solid #2563eb";
+
+    document.getElementById("badgeExpert").innerHTML +=
+        "<p>✅ Badge obtenu !</p>";
+}
+
+
+// 🔥 Maître de l'anglais
+if (scoreD === 5 && scoreI === 5 && scoreA === 5) {
+    document.getElementById("badgeMaitre").style.border =
+        "3px solid #dc2626";
+
+    document.getElementById("badgeMaitre").innerHTML +=
+        "<p>✅ Badge obtenu !</p>";
+}
+// 🔥 Système de série quotidienne
+
+const aujourdHui = new Date().toDateString();
+
+let derniereVisite =
+    localStorage.getItem("derniereVisite");
+
+let serieJours =
+    Number(localStorage.getItem("serieJours") || 0);
+
+
+// Première visite
+if (!derniereVisite) {
+
+    serieJours = 1;
+
+    localStorage.setItem("serieJours", serieJours);
+    localStorage.setItem("derniereVisite", aujourdHui);
+
+}
+
+
+// Si l'utilisateur revient un autre jour
+else if (derniereVisite !== aujourdHui) {
+
+    const dateDerniereVisite = new Date(derniereVisite);
+    const dateAujourdHui = new Date(aujourdHui);
+
+    const difference =
+        dateAujourdHui - dateDerniereVisite;
+
+    const unJour =
+        1000 * 60 * 60 * 24;
+
+
+    if (difference === unJour) {
+
+        // Il est revenu le lendemain
+        serieJours++;
+
+    } else if (difference > unJour) {
+
+        // Il a manqué au moins un jour
+        serieJours = 1;
+
+    }
+
+
+    localStorage.setItem("serieJours", serieJours);
+    localStorage.setItem("derniereVisite", aujourdHui);
+
+}
+
+
+// Afficher la série
+document.getElementById("serieJours").textContent =
+    serieJours;
+
+
+// Message selon la série
+if (serieJours >= 7) {
+
+    document.getElementById("messageSerie").textContent =
+        "🏆 Incroyable ! Tu as une série de " +
+        serieJours + " jours !";
+
+} else if (serieJours >= 3) {
+
+    document.getElementById("messageSerie").textContent =
+        "🔥 Très bien ! Continue comme ça !";
+
+} else {
+
+    document.getElementById("messageSerie").textContent =
+        "💪 Reviens demain pour continuer ta série !";
+
+}
+</script>
+// 📈 Statistiques des quiz
+
+const scoreDebutantStats =
+    Number(localStorage.getItem("meilleurScoreDebutant") || 0);
+
+const scoreIntermediaireStats =
+    Number(localStorage.getItem("meilleurScoreIntermediaire") || 0);
+
+const scoreAvanceStats =
+    Number(localStorage.getItem("meilleurScoreAvance") || 0);
+
+
+// 🏆 Meilleur score
+
+const meilleurScoreStats =
+    Math.max(
+        scoreDebutantStats,
+        scoreIntermediaireStats,
+        scoreAvanceStats
+    );
+
+document.getElementById("meilleurScore").textContent =
+    meilleurScoreStats;
+
+
+// 📝 Quiz terminés
+
+let quizStats = 0;
+
+if (scoreDebutantStats > 0) quizStats++;
+if (scoreIntermediaireStats > 0) quizStats++;
+if (scoreAvanceStats > 0) quizStats++;
+
+document.getElementById("quizTermines").textContent =
+    quizStats;
+
+
+// 🎯 Niveaux réussis
+let niveaux = 0;
+
+if (scoreD >= 4) niveaux++;
+if (scoreI >= 4) niveaux++;
+if (scoreA >= 4) niveaux++;
+
+document.getElementById("niveauxReussis").textContent = niveaux;
+let leconsTerminees = 0;
+
+for (let i = 1; i <= 6; i++) {
+    if (localStorage.getItem("leconDebutant" + i) === "terminee") {
+        leconsTerminees++;
+    }
+
+    if (localStorage.getItem("leconIntermediaire" + i) === "terminee") {
+        leconsTerminees++;
+    }
+
+    if (localStorage.getItem("leconAvance" + i) === "terminee") {
+        leconsTerminees++;
+    }
+}
+
+document.getElementById("leconsTerminees").textContent =
+    leconsTerminees;
+
+</script>
+<script>
+(() => {
+    let total = 0;
+
+    for (let i = 1; i <= 6; i++) {
+        if (localStorage.getItem("leconDebutant" + i) === "terminee") {
+            total++;
+        }
+
+        if (localStorage.getItem("leconIntermediaire" + i) === "terminee") {
+            total++;
+        }
+
+        if (localStorage.getItem("leconAvance" + i) === "terminee") {
+            total++;
+        }
+    }
+
+    const compteur = document.getElementById("leconsTerminees");
+
+    if (compteur) {
+        compteur.textContent = total;
+    }
+})();
+function changerMode() {
+    document.body.classList.toggle("dark-mode");
+
+    if (document.body.classList.contains("dark-mode")) {
+        localStorage.setItem("modeSombre", "active");
+    } else {
+        localStorage.setItem("modeSombre", "inactive");
+    }
+}
+
+if (localStorage.getItem("modeSombre") === "active") {
+    document.body.classList.add("dark-mode");
+}
+</script>
+
+</body>
+</html>

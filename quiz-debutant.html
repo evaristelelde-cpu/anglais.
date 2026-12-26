@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Débutant - E-5 Anglais</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<nav>
+    <a href="index.html">🏠 Accueil</a>
+    <a href="alphabet.html">🔤 Alphabet</a>
+    <a href="vocabulaire.html">📚 Vocabulaire</a>
+    <a href="phrases.html">💬 Phrases</a>
+    <a href="prononciation.html">🎧 Prononciation</a>
+    <a href="grammaire.html">📖 Grammaire</a>
+    <a href="quiz.html">📝 Quiz</a>
+</nav>
+
+<header>
+    <h1>🌱 Quiz Débutant</h1>
+    <p>Teste tes connaissances de base</p>
+</header>
+
+<main>
+
+<section class="welcome">
+    <h2>🎯 Quiz niveau Débutant</h2>
+    <p>Réponds aux 5 questions.</p>
+</section>
+
+<section class="welcome">
+
+    <div class="card">
+        <h3>1. Que signifie "Hello" ?</h3>
+
+        <button onclick="repondre(this, true)">Bonjour</button>
+        <button onclick="repondre(this, false)">Merci</button>
+        <button onclick="repondre(this, false)">Au revoir</button>
+    </div>
+
+    <br>
+
+    <div class="card">
+        <h3>2. Que signifie "Book" ?</h3>
+
+        <button onclick="repondre(this, true)">Livre</button>
+        <button onclick="repondre(this, false)">École</button>
+        <button onclick="repondre(this, false)">Maison</button>
+    </div>
+
+    <br>
+
+    <div class="card">
+        <h3>3. Que signifie "Mother" ?</h3>
+
+        <button onclick="repondre(this, false)">Frère</button>
+        <button onclick="repondre(this, true)">Mère</button>
+        <button onclick="repondre(this, false)">Père</button>
+    </div>
+
+    <br>
+
+    <div class="card">
+        <h3>4. Que signifie "Water" ?</h3>
+
+        <button onclick="repondre(this, false)">Pain</button>
+        <button onclick="repondre(this, true)">Eau</button>
+        <button onclick="repondre(this, false)">Riz</button>
+    </div>
+
+    <br>
+
+    <div class="card">
+        <h3>5. Que signifie "Thank you" ?</h3>
+
+        <button onclick="repondre(this, true)">Merci</button>
+        <button onclick="repondre(this, false)">Bonjour</button>
+        <button onclick="repondre(this, false)">De rien</button>
+    </div>
+
+    <br>
+
+    <div id="resultat" class="welcome">
+        <h2>Score : <span id="score">0</span> / 5</h2>
+        <p id="message">Réponds aux questions pour voir ton résultat.</p>
+    </div>
+
+    <div style="text-align: center; margin-top: 20px;">
+        <button onclick="location.reload()">🔄 Recommencer</button>
+    </div>
+
+</section>
+
+<div style="text-align: center; margin-top: 30px;">
+    <button onclick="history.back()">⬅️ Retour</button>
+</div>
+
+</main>
+
+<footer>
+    <p>© 2026 E-5 Anglais</p>
+</footer>
+
+<script>
+
+let score = 0;
+let questionsRepondues = 0;
+
+function repondre(bouton, correct) {
+
+    const boutons = bouton.parentElement.querySelectorAll("button");
+
+    boutons.forEach(function(btn) {
+        btn.disabled = true;
+    });
+
+    questionsRepondues++;
+
+    if (correct) {
+        score++;
+        bouton.innerHTML = "✅ Bonne réponse";
+    } else {
+        bouton.innerHTML = "❌ Mauvaise réponse";
+    }
+
+    document.getElementById("score").textContent = score;
+
+    if (questionsRepondues === 5) {
+
+        let message = "";
+
+        if (score === 5) {
+            message = "🏆 Excellent ! Tu maîtrises très bien les bases.";
+        } else if (score === 4) {
+            message = "👏 Très bien ! Continue comme ça.";
+        } else if (score === 3) {
+            message = "👍 Bien ! Continue à t'entraîner.";
+        } else if (score >= 1) {
+            message = "📚 Continue à apprendre et à pratiquer.";
+        } else {
+            message = "💪 Ne baisse pas les bras ! Recommence le quiz.";
+        }
+
+        document.getElementById("message").textContent = message;
+
+        let meilleurScore = localStorage.getItem("meilleurScoreDebutant") || 0;
+
+        if (score > meilleurScore) {
+            localStorage.setItem("meilleurScoreDebutant", score);
+        }
+    }
+}
+
+</script>
+<script>
+const scoreDebutantFinal = Number(
+    localStorage.getItem("meilleurScoreDebutant") || 0
+);
+
+const scoreIntermediaireFinal = Number(
+    localStorage.getItem("meilleurScoreIntermediaire") || 0
+);
+
+const scoreAvanceFinal = Number(
+    localStorage.getItem("meilleurScoreAvance") || 0
+);
+
+const meilleurScoreFinal = Math.max(
+    scoreDebutantFinal,
+    scoreIntermediaireFinal,
+    scoreAvanceFinal
+);
+
+document.getElementById("meilleurScore").textContent =
+    meilleurScoreFinal;
+</script>
+
+</body>
+</html>

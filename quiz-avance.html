@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Avancé - E-5 Anglais</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<nav>
+    <a href="index.html">🏠 Accueil</a>
+    <a href="alphabet.html">🔤 Alphabet</a>
+    <a href="vocabulaire.html">📚 Vocabulaire</a>
+    <a href="phrases.html">💬 Phrases</a>
+    <a href="prononciation.html">🎧 Prononciation</a>
+    <a href="grammaire.html">📖 Grammaire</a>
+    <a href="quiz.html">📝 Quiz</a>
+</nav>
+
+<header>
+    <h1>🚀 Quiz Avancé</h1>
+    <p>Teste ta maîtrise de l'anglais</p>
+</header>
+
+<main>
+
+<section class="welcome">
+    <h2>🏆 Quiz niveau Avancé</h2>
+    <p>Réponds aux 5 questions.</p>
+</section>
+
+<section class="welcome">
+
+    <div class="card">
+        <h3>1. Que signifie "Achieve" ?</h3>
+        <button onclick="repondre(this, true)">Atteindre / réussir</button>
+        <button onclick="repondre(this, false)">Oublier</button>
+        <button onclick="repondre(this, false)">Commencer</button>
+    </div>
+
+    <br>
+
+    <div class="card">
+        <h3>2. Quelle phrase exprime une condition ?</h3>
+        <button onclick="repondre(this, false)">I study every day.</button>
+        <button onclick="repondre(this, true)">If I study, I will improve.</button>
+        <button onclick="repondre(this, false)">I studied yesterday.</button>
+    </div>
+
+    <br>
+
+    <div class="card">
+        <h3>3. Que signifie "Confidence" ?</h3>
+        <button onclick="repondre(this, false)">Connaissance</button>
+        <button onclick="repondre(this, true)">Confiance en soi</button>
+        <button onclick="repondre(this, false)">Opportunité</button>
+    </div>
+
+    <br>
+
+    <div class="card">
+        <h3>4. Que signifie "Could you explain that, please?"</h3>
+        <button onclick="repondre(this, true)">
+            Pourriez-vous expliquer cela, s'il vous plaît ?
+        </button>
+        <button onclick="repondre(this, false)">
+            Pouvez-vous partir maintenant ?
+        </button>
+        <button onclick="repondre(this, false)">
+            Est-ce que tu comprends ?
+        </button>
+    </div>
+
+    <br>
+
+    <div class="card">
+        <h3>5. Quelle phrase est au present perfect continuous ?</h3>
+        <button onclick="repondre(this, false)">
+            I studied English.
+        </button>
+        <button onclick="repondre(this, true)">
+            I have been studying English for two years.
+        </button>
+        <button onclick="repondre(this, false)">
+            I will study English.
+        </button>
+    </div>
+
+    <br>
+
+    <div class="welcome">
+        <h2>Score : <span id="score">0</span> / 5</h2>
+        <p id="message">Réponds aux questions pour voir ton résultat.</p>
+    </div>
+
+    <div style="text-align: center; margin-top: 20px;">
+        <button onclick="location.reload()">🔄 Recommencer</button>
+    </div>
+
+</section>
+
+<div style="text-align: center; margin-top: 30px;">
+    <button onclick="history.back()">⬅️ Retour</button>
+</div>
+
+</main>
+
+<footer>
+    <p>© 2026 E-5 Anglais</p>
+</footer>
+
+<script>
+
+let score = 0;
+let questionsRepondues = 0;
+
+function repondre(bouton, correct) {
+
+    const boutons = bouton.parentElement.querySelectorAll("button");
+
+    boutons.forEach(function(btn) {
+        btn.disabled = true;
+    });
+
+    questionsRepondues++;
+
+    if (correct) {
+        score++;
+        bouton.innerHTML = "✅ Bonne réponse";
+    } else {
+        bouton.innerHTML = "❌ Mauvaise réponse";
+    }
+
+    document.getElementById("score").textContent = score;
+
+    if (questionsRepondues === 5) {
+
+        let message = "";
+
+        if (score === 5) {
+            message = "🏆 Excellent ! Tu maîtrises très bien l'anglais.";
+        } else if (score === 4) {
+            message = "👏 Très bon travail !";
+        } else if (score === 3) {
+            message = "👍 Bien ! Continue tes efforts.";
+        } else {
+            message = "📚 Continue à apprendre et à pratiquer.";
+        }
+
+        document.getElementById("message").textContent = message;
+
+        let meilleurScore =
+            localStorage.getItem("meilleurScoreAvance") || 0;
+
+        if (score > meilleurScore) {
+            localStorage.setItem("meilleurScoreAvance", score);
+        }
+    }
+}
+
+</script>
+
+</body>
+</html>

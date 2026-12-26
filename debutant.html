@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Niveau Débutant - E-5 Anglais</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <script>
+function ecouterPrononciation() {
+    const texte =
+        "Hello. Thank you. Good morning. Goodbye.";
+
+    const voix = new SpeechSynthesisUtterance(texte);
+    voix.lang = "en-US";
+    voix.rate = 0.7;
+
+    speechSynthesis.cancel();
+    speechSynthesis.speak(voix);
+}
+</script>
+    <script>
+function ecouterPhrases() {
+    const texte =
+        "How are you? I'm fine. Thank you. You're welcome. See you later.";
+
+    const voix = new SpeechSynthesisUtterance(texte);
+    voix.lang = "en-US";
+    voix.rate = 0.75;
+
+    speechSynthesis.cancel();
+    speechSynthesis.speak(voix);
+}
+</script>
+    <script>
+function ecouterVocabulaire() {
+    const texte =
+        "Hello. Friend. School. Book. Water. Food.";
+
+    const voix = new SpeechSynthesisUtterance(texte);
+    voix.lang = "en-US";
+    voix.rate = 0.75;
+
+    speechSynthesis.cancel();
+    speechSynthesis.speak(voix);
+}
+</script>
+    <script>
+function ecouterLecon() {
+    const texte =
+        "Hello! My name is... I am a student. I am from Chad. Nice to meet you.";
+
+    const voix = new SpeechSynthesisUtterance(texte);
+    voix.lang = "en-US";
+    voix.rate = 0.8;
+
+    speechSynthesis.cancel();
+    speechSynthesis.speak(voix);
+}
+</script>
+
+<nav>
+    <a href="index.html">🏠 Accueil</a>
+    <a href="alphabet.html">🔤 Alphabet</a>
+    <a href="vocabulaire.html">📚 Vocabulaire</a>
+    <a href="phrases.html">💬 Phrases</a>
+    <a href="prononciation.html">🎧 Prononciation</a>
+    <a href="grammaire.html">📖 Grammaire</a>
+    <a href="quiz.html">📝 Quiz</a>
+</nav>
+
+<header>
+    <h1>🌱 Niveau Débutant</h1>
+    <p>Commence ton apprentissage de l'anglais</p>
+</header>
+
+<main>
+
+    <section class="welcome">
+        <h2>🎯 Objectif du niveau</h2>
+        <p>
+            Apprendre les bases essentielles pour commencer
+            à comprendre et parler anglais.
+        </p>
+    </section>
+
+    <section class="categories">
+
+        <div class="card">
+    <h3>👋 Leçon 1 — Se présenter</h3>
+
+    <p><strong>Hello!</strong> = Bonjour !</p>
+    <p><strong>My name is...</strong> = Je m'appelle...</p>
+    <p><strong>I am a student.</strong> = Je suis étudiant.</p>
+    <p><strong>I am from Chad.</strong> = Je viens du Tchad.</p>
+    <p><strong>Nice to meet you.</strong> = Ravi de te rencontrer.</p>
+
+    <button onclick="ecouterLecon()">🔊 Écouter</button>
+
+<button onclick="terminerLecon(1)">
+    ✅ Leçon terminée
+</button>
+</div>
+
+        <div class="card">
+    <h3>📚 Leçon 2 — Vocabulaire essentiel</h3>
+
+    <p><strong>Hello</strong> = Bonjour</p>
+    <p><strong>Friend</strong> = Ami(e)</p>
+    <p><strong>School</strong> = École</p>
+    <p><strong>Book</strong> = Livre</p>
+    <p><strong>Water</strong> = Eau</p>
+    <p><strong>Food</strong> = Nourriture</p>
+
+    <button onclick="ecouterVocabulaire()">
+        🔊 Écouter
+    </button>
+    <button onclick="terminerLecon(2)">✅ Leçon terminée</button>
+</div>
+
+        <div class="card">
+    <h3>💬 Leçon 3 — Phrases courantes</h3>
+
+    <p><strong>How are you?</strong> = Comment vas-tu ?</p>
+    <p><strong>I'm fine.</strong> = Je vais bien.</p>
+    <p><strong>Thank you.</strong> = Merci.</p>
+    <p><strong>You're welcome.</strong> = De rien.</p>
+    <p><strong>See you later.</strong> = À plus tard.</p>
+
+    <button onclick="ecouterPhrases()">
+        🔊 Écouter
+    </button>
+    <button onclick="terminerLecon(3)">✅ Leçon terminée</button>
+</div>
+
+        <div class="card">
+    <h3>🎧 Leçon 4 — Prononciation</h3>
+
+    <p>Écoute chaque mot puis répète-le à voix haute.</p>
+
+    <p><strong>Hello</strong> — Bonjour</p>
+    <p><strong>Thank you</strong> — Merci</p>
+    <p><strong>Good morning</strong> — Bonjour (matin)</p>
+    <p><strong>Goodbye</strong> — Au revoir</p>
+
+    <button onclick="ecouterPrononciation()">
+        🔊 Écouter
+    </button>
+    <button onclick="terminerLecon(4)">✅ Leçon terminée</button>
+</div>
+
+        <div class="card">
+    <h3>📖 Leçon 5 — Grammaire</h3>
+
+    <p><strong>I am</strong> = Je suis</p>
+    <p><strong>You are</strong> = Tu es / Vous êtes</p>
+    <p><strong>He is</strong> = Il est</p>
+    <p><strong>She is</strong> = Elle est</p>
+    <p><strong>We are</strong> = Nous sommes</p>
+    <p><strong>They are</strong> = Ils/Elles sont</p>
+
+    <p>📌 Le verbe <strong>to be</strong> signifie « être ».</p>
+
+    <button onclick="window.location.href='grammaire.html'">
+        📖 Voir le cours
+    </button>
+    <button onclick="terminerLecon(5)">✅ Leçon terminée</button>
+</div>
+
+        <div class="card">
+    <h3>📝 Leçon 6 — Test final</h3>
+
+    <p>
+        Tu as terminé les principales leçons du niveau Débutant.
+    </p>
+
+    <p>
+        Teste maintenant tes connaissances avec le quiz.
+    </p>
+
+    <button onclick="window.location.href='quiz-debutant.html'">📝 Commencer le test</button>
+    <button onclick="terminerLecon(6)">✅ Leçon terminée</button>
+</div>
+
+    </section>
+
+    <div style="text-align: center; margin-top: 30px;">
+        <button onclick="history.back()">⬅️ Retour</button>
+    </div>
+
+</main>
+
+<footer>
+    <p>© 2026 E-5 Anglais</p>
+</footer>
+<script>
+function terminerLecon(numero) {
+
+    localStorage.setItem(
+        "leconDebutant" + numero,
+        "terminee"
+    );
+
+    alert(
+        "✅ Félicitations ! Leçon " +
+        numero +
+        " terminée."
+    );
+}
+</script>
+
+</body>
+</html>

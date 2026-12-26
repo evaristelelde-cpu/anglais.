@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Niveau Avancé - E-5 Anglais</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<nav>
+    <a href="index.html">🏠 Accueil</a>
+    <a href="alphabet.html">🔤 Alphabet</a>
+    <a href="vocabulaire.html">📚 Vocabulaire</a>
+    <a href="phrases.html">💬 Phrases</a>
+    <a href="prononciation.html">🎧 Prononciation</a>
+    <a href="grammaire.html">📖 Grammaire</a>
+    <a href="quiz.html">📝 Quiz</a>
+</nav>
+
+<header>
+    <h1>🚀 Niveau Avancé</h1>
+    <p>Perfectionne ton anglais</p>
+</header>
+
+<main>
+
+    <section class="welcome">
+        <h2>🎯 Objectif du niveau</h2>
+        <p>
+            Développer une bonne maîtrise de l'anglais,
+            enrichir ton vocabulaire et communiquer avec aisance.
+        </p>
+    </section>
+
+    <section class="categories">
+
+        <div class="card">
+    <h3>📚 Leçon 1 — Vocabulaire avancé</h3>
+
+    <p><strong>Achieve</strong> = Atteindre / réussir</p>
+    <p><strong>Challenge</strong> = Défi</p>
+    <p><strong>Confidence</strong> = Confiance en soi</p>
+    <p><strong>Improve</strong> = Améliorer</p>
+    <p><strong>Opportunity</strong> = Opportunité</p>
+    <p><strong>Successful</strong> = Réussi</p>
+
+    <p>📌 Essaie d'utiliser ces mots dans tes propres phrases.</p>
+    <button onclick="terminerLeconAvance(1)">
+    ✅ Leçon terminée
+</button>
+</div>
+
+<div class="card">
+    <h3>📖 Leçon 2 — Grammaire avancée</h3>
+
+    <p><strong>I have been studying English for two years.</strong></p>
+    <p>J'étudie l'anglais depuis deux ans.</p>
+
+    <p><strong>If I study, I will improve.</strong></p>
+    <p>Si j'étudie, je progresserai.</p>
+
+    <p><strong>I would like to speak English fluently.</strong></p>
+    <p>J'aimerais parler anglais couramment.</p>
+
+    <p>📌 Fais attention aux temps et à la structure des phrases.</p>
+    <button onclick="terminerLeconAvance(2)">
+    ✅ Leçon terminée
+</button>
+</div>
+
+<div class="card">
+    <h3>🗣️ Leçon 3 — Expression orale</h3>
+
+    <p><strong>In my opinion, learning English is very important.</strong></p>
+    <p>À mon avis, apprendre l'anglais est très important.</p>
+
+    <p><strong>I think this is a good opportunity.</strong></p>
+    <p>Je pense que c'est une bonne opportunité.</p>
+
+    <p><strong>Could you explain that, please?</strong></p>
+    <p>Pourriez-vous expliquer cela, s'il vous plaît ?</p>
+
+    <p>📌 Lis les phrases à voix haute pour améliorer ton expression.</p>
+    <button onclick="terminerLeconAvance(3)">
+    ✅ Leçon terminée
+</button>
+</div>
+
+<div class="card">
+    <h3>🎧 Leçon 4 — Compréhension orale</h3>
+
+    <p><strong>Listen for the main idea.</strong></p>
+    <p>Écoute pour comprendre l'idée principale.</p>
+
+    <p><strong>Pay attention to the important words.</strong></p>
+    <p>Fais attention aux mots importants.</p>
+
+    <p><strong>Can you explain what you understood?</strong></p>
+    <p>Peux-tu expliquer ce que tu as compris ?</p>
+
+    <p>📌 Écoute une phrase, puis essaie de l'expliquer avec tes propres mots.</p>
+    <button onclick="terminerLeconAvance(4)">
+    ✅ Leçon terminée
+</button>
+</div>
+
+<div class="card">
+    <h3>✍️ Leçon 5 — Expression écrite</h3>
+
+    <p><strong>My goal is to become better at English.</strong></p>
+    <p>Mon objectif est de devenir meilleur en anglais.</p>
+
+    <p><strong>I practice every day because I want to improve.</strong></p>
+    <p>Je m'entraîne chaque jour parce que je veux progresser.</p>
+
+    <p><strong>Learning a language requires patience and practice.</strong></p>
+    <p>Apprendre une langue demande de la patience et de la pratique.</p>
+
+    <p>📌 Essaie d'écrire un petit paragraphe en anglais.</p>
+    <button onclick="terminerLeconAvance(5)">
+    ✅ Leçon terminée
+</button>
+</div>
+
+<div class="card">
+    <h3>🏆 Leçon 6 — Test final</h3>
+
+    <p>
+        Félicitations ! Tu arrives à la fin du niveau Avancé.
+    </p>
+
+    <p>
+        Il est temps de vérifier tes connaissances et de mesurer
+        tes progrès.
+    </p>
+
+    <button onclick="window.location.href='quiz-avance.html'">📝 Commencer le test final</button>
+    <button onclick="terminerLeconAvance(6)">
+    ✅ Leçon terminée
+</button>
+</div>
+
+    </section>
+
+    <div style="text-align: center; margin-top: 30px;">
+        <button onclick="history.back()">⬅️ Retour</button>
+    </div>
+
+</main>
+
+<footer>
+    <p>© 2026 E-5 Anglais</p>
+    function terminerLeconAvance(numero) {
+
+    localStorage.setItem(
+        "leconAvance" + numero,
+        "terminee"
+    );
+
+    alert(
+        "✅ Félicitations ! Leçon avancée " +
+        numero +
+        " terminée."
+    );
+}
+</footer>
+
+</body>
+</html>

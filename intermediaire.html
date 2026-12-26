@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Niveau Intermédiaire - E-5 Anglais</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<nav>
+    <a href="index.html">🏠 Accueil</a>
+    <a href="alphabet.html">🔤 Alphabet</a>
+    <a href="vocabulaire.html">📚 Vocabulaire</a>
+    <a href="phrases.html">💬 Phrases</a>
+    <a href="prononciation.html">🎧 Prononciation</a>
+    <a href="grammaire.html">📖 Grammaire</a>
+    <a href="quiz.html">📝 Quiz</a>
+</nav>
+
+<header>
+    <h1>📖 Niveau Intermédiaire</h1>
+    <p>Améliore ton anglais progressivement</p>
+</header>
+
+<main>
+
+    <section class="welcome">
+        <h2>🎯 Objectif du niveau</h2>
+        <p>
+            Améliorer ton vocabulaire, ta grammaire,
+            ta compréhension et ta communication en anglais.
+        </p>
+    </section>
+
+    <section class="categories">
+
+        <div class="card">
+    <h3>📚 Leçon 1 — Vocabulaire intermédiaire</h3>
+    
+
+    <p><strong>Improve</strong> = Améliorer</p>
+    <p><strong>Understand</strong> = Comprendre</p>
+    <p><strong>Important</strong> = Important</p>
+    <p><strong>Experience</strong> = Expérience</p>
+    <p><strong>Knowledge</strong> = Connaissance</p>
+    <p><strong>Opportunity</strong> = Opportunité</p>
+
+    <p>📌 Essaie d'utiliser ces mots dans tes propres phrases.</p>
+    <button onclick="terminerLeconIntermediaire(1)">
+    ✅ Leçon terminée
+</button>
+</div>
+        <div class="card">
+    <h3>📖 Leçon 2 — Grammaire intermédiaire</h3>
+
+    <p><strong>Present simple:</strong> I work every day.</p>
+    <p>Je travaille chaque jour.</p>
+
+    <p><strong>Past simple:</strong> I worked yesterday.</p>
+    <p>J'ai travaillé hier.</p>
+
+    <p><strong>Future:</strong> I will work tomorrow.</p>
+    <p>Je travaillerai demain.</p>
+
+    <p>📌 Apprends à reconnaître le présent, le passé et le futur.</p>
+    <button onclick="terminerLeconIntermediaire(2)">
+    ✅ Leçon terminée
+</button>
+</div>
+
+        <div class="card">
+    <h3>🗣️ Leçon 3 — Conversation</h3>
+
+    <p><strong>How was your day?</strong> = Comment s'est passée ta journée ?</p>
+    <p><strong>What are you doing?</strong> = Qu'est-ce que tu fais ?</p>
+    <p><strong>What do you think?</strong> = Qu'est-ce que tu en penses ?</p>
+    <p><strong>I agree with you.</strong> = Je suis d'accord avec toi.</p>
+    <p><strong>I don't understand.</strong> = Je ne comprends pas.</p>
+
+    <p>📌 Essaie de lire les phrases à voix haute.</p>
+    <button onclick="terminerLeconIntermediaire(3)">
+    ✅ Leçon terminée
+</button>
+</div>
+
+        <div class="card">
+    <h3>🎧 Leçon 4 — Compréhension</h3>
+
+    <p><strong>Listen carefully.</strong> = Écoute attentivement.</p>
+    <p><strong>Can you repeat?</strong> = Peux-tu répéter ?</p>
+    <p><strong>I understand.</strong> = Je comprends.</p>
+    <p><strong>I don't understand.</strong> = Je ne comprends pas.</p>
+    <p><strong>Speak slowly, please.</strong> = Parlez lentement, s'il vous plaît.</p>
+
+    <p>📌 Écoute et répète les phrases plusieurs fois.</p>
+    <button onclick="terminerLeconIntermediaire(4)">
+    ✅ Leçon terminée
+</button>
+</div>
+
+        <div class="card">
+    <h3>✍️ Leçon 5 — Expression</h3>
+
+    <p><strong>I like learning English.</strong> = J'aime apprendre l'anglais.</p>
+    <p><strong>I want to improve my English.</strong> = Je veux améliorer mon anglais.</p>
+    <p><strong>I study every day.</strong> = J'étudie chaque jour.</p>
+    <p><strong>English is important for my future.</strong> = L'anglais est important pour mon avenir.</p>
+
+    <p>📌 Essaie de créer tes propres phrases.</p>
+    <button onclick="terminerLeconIntermediaire(5)">
+    ✅ Leçon terminée
+</button>
+</div>
+
+        <div class="card">
+    <h3>📝 Leçon 6 — Quiz intermédiaire</h3>
+
+    <p>
+        Tu as terminé les principales leçons du niveau Intermédiaire.
+    </p>
+
+    <p>
+        Vérifie maintenant tes connaissances avec le quiz.
+    </p>
+    <button onclick="terminerLeconIntermediaire(6)">
+    ✅ Leçon terminée
+</button>
+
+    <button onclick="window.location.href='quiz-intermediaire.html'">📝 Faire le quiz</button>
+</div>
+
+
+    </section>
+
+    <div style="text-align: center; margin-top: 30px;">
+        <button onclick="history.back()">⬅️ Retour</button>
+    </div>
+
+</main>
+
+<footer>
+    <p>© 2026 E-5 Anglais</p>
+    function terminerLeconIntermediaire(numero) {
+
+    localStorage.setItem(
+        "leconIntermediaire" + numero,
+        "terminee"
+    );
+
+    alert(
+        "✅ Félicitations ! Leçon intermédiaire " +
+        numero +
+        " terminée."
+    );
+}
+</footer>
+
+</body>
+</html>
